@@ -3,679 +3,910 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shinobi Fit - Your Ninja Way</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Shinobi Way - Ultimate Ninja Fitness</title>
     
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
     <style>
         :root {
-            --chakra-orange: #ff9900;
-            --chakra-blue: #00aaff;
-            --leaf-green: #00cc66;
-            --rogue-red: #ff4444;
-            --void-black: #0a0a0a;
-            --armor-grey: #1f1f1f;
-            --text-white: #f0f0f0;
-            --text-dim: #888;
-            --glass: rgba(31, 31, 31, 0.9);
+            --primary: #FF6600; /* Naruto Orange */
+            --primary-glow: rgba(255, 102, 0, 0.6);
+            --secondary: #1a1a1d; /* Obsidian Black */
+            --secondary-light: #2d2d35;
+            --accent-blue: #00d2ff; /* Rasengan Blue */
+            --accent-red: #ff3333; /* Sharingan Red */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass: rgba(30, 30, 35, 0.85);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --success: #00e676;
+            --font-head: 'Bangers', cursive;
+            --font-ui: 'Roboto', sans-serif;
+            --font-tech: 'Orbitron', sans-serif;
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
         
         body {
-            background-color: var(--void-black);
-            color: var(--text-white);
-            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 68, 68, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.05) 0%, transparent 20%);
+            color: var(--text-main);
+            font-family: var(--font-ui);
             margin: 0;
-            padding: 0;
             height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- LAYOUT SYSTEM --- */
+        .app-shell {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Sidebar (Desktop) / Bottom Nav (Mobile) */
+        .nav-container {
+            width: 260px;
+            background: rgba(15, 15, 20, 0.95);
+            border-right: var(--glass-border);
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            padding: 20px;
+            z-index: 100;
+            transition: all 0.3s ease;
         }
 
-        /* --- TYPOGRAPHY --- */
-        h1, h2, h3 { font-family: 'Bangers', cursive; letter-spacing: 1.5px; margin: 0; }
-        .ninja-text { font-family: 'Bangers', cursive; color: var(--chakra-orange); }
-
-        /* --- UI COMPONENTS --- */
-        .app-container {
+        .main-content {
             flex: 1;
+            position: relative;
             overflow-y: auto;
-            padding: 20px;
-            padding-bottom: 90px; /* Space for nav */
-            max-width: 600px;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
-            width: 100%;
+            padding: 20px 40px;
         }
 
-        .card {
-            background: var(--armor-grey);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-            border: 1px solid #333;
-            transition: transform 0.2s;
-        }
-        
-        .card:active { transform: scale(0.98); }
-
-        .btn {
-            background: var(--chakra-orange);
-            color: black;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-family: 'Bangers', cursive;
-            font-size: 1.2rem;
-            cursor: pointer;
-            width: 100%;
-            text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(255, 153, 0, 0.4);
-        }
-
-        .btn-secondary { background: #333; color: white; box-shadow: none; }
-        .btn-danger { background: var(--rogue-red); color: white; box-shadow: 0 0 10px rgba(255, 68, 68, 0.4); }
-
-        /* --- HEADER & STREAK --- */
-        header {
+        /* --- BRANDING --- */
+        .brand {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            fill: var(--primary);
+            filter: drop-shadow(0 0 10px var(--primary));
+            animation: pulse 3s infinite;
+        }
+        .brand-text {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- NAV ITEMS --- */
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-tech);
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        .nav-item i { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        /* --- DASHBOARD CARDS --- */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
             margin-bottom: 20px;
         }
-
-        .streak-container {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 153, 0, 0.1);
-            padding: 8px 16px;
+        
+        .card {
+            background: var(--glass);
+            border: var(--glass-border);
             border-radius: 20px;
-            border: 1px solid var(--chakra-orange);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-color: rgba(255,102,0,0.3);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .card-title {
+            font-family: var(--font-tech);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .card-value {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            color: var(--text-main);
+            line-height: 1;
+        }
+        .card-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 5px; }
+
+        /* --- PROGRESS BARS --- */
+        .progress-track {
+            background: #222;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #ff9900);
+            width: 0%;
+            transition: width 1s ease-in-out;
+            box-shadow: 0 0 10px var(--primary-glow);
         }
 
-        .streak-fire { color: var(--chakra-orange); animation: flicker 1.5s infinite; }
-
-        /* --- DASHBOARD --- */
-        .sensei-message {
-            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
-            border-left: 4px solid var(--chakra-orange);
+        /* --- WORKOUT LIST --- */
+        .workout-card {
+            display: flex;
+            align-items: center;
+            background: var(--secondary-light);
+            margin-bottom: 15px;
+            border-radius: 15px;
             padding: 15px;
-            font-style: italic;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        .workout-card:hover { border-color: var(--primary); }
+        .workout-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 20px;
+            background-color: #333;
+        }
+        .workout-info { flex: 1; }
+        .workout-tags { display: flex; gap: 8px; margin-top: 5px; }
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #444;
+            color: #ddd;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .tag.muscle { background: rgba(255, 102, 0, 0.2); color: var(--primary); }
+        .tag.cardio { background: rgba(0, 210, 255, 0.2); color: var(--accent-blue); }
+
+        /* --- SENSEI CHAT BUBBLE --- */
+        .sensei-widget {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 20px 0;
             position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
         }
         .sensei-avatar {
             position: absolute;
-            top: -10px;
-            right: -10px;
-            background: var(--chakra-orange);
-            width: 40px;
-            height: 40px;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: #fff;
             border-radius: 50%;
+            border: 3px solid var(--primary);
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-weight: bold;
-            color: black;
-            box-shadow: 0 0 10px var(--chakra-orange);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .stat-box {
-            background: #252525;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-        }
-        .stat-val { font-size: 1.8rem; font-weight: bold; font-family: 'Bangers'; }
-        .stat-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; }
-
-        /* --- WORKOUT --- */
-        .mission-rank {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-        .rank-d { background: var(--leaf-green); color: black; }
-        .rank-c { background: var(--chakra-blue); color: white; }
-        .rank-s { background: var(--rogue-red); color: white; }
-
-        .exercise-item {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 12px;
-            background: #2a2a2a;
-            border-radius: 8px;
-            margin-bottom: 8px;
-        }
-
-        /* --- NAVIGATION --- */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            border-top: 1px solid #333;
-            z-index: 100;
-        }
-
-        .nav-item {
-            color: var(--text-dim);
             font-size: 1.5rem;
-            position: relative;
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-
-        .nav-item.active { color: var(--chakra-orange); transform: translateY(-5px); }
-        .nav-item.active::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 5px;
-            height: 5px;
-            background: var(--chakra-orange);
-            border-radius: 50%;
+            color: #333;
         }
 
         /* --- MODALS --- */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.9);
-            z-index: 200;
+            z-index: 1000;
+            display: none;
             justify-content: center;
-            align-items: flex-end; /* Slide up style */
+            align-items: center;
+            backdrop-filter: blur(5px);
         }
-        .modal.open { display: flex; }
-        .modal-content {
-            background: var(--armor-grey);
-            width: 100%;
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+        .modal-box {
+            background: #15151a;
+            width: 90%;
             max-width: 600px;
-            border-radius: 20px 20px 0 0;
-            padding: 30px;
             max-height: 90vh;
-            overflow-y: auto;
-            animation: slideUp 0.3s ease-out;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 15px;
-            background: #111;
+            border-radius: 20px;
             border: 1px solid #333;
-            color: white;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            font-size: 1rem;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,102,0,0.2);
+            padding: 30px;
+        }
+        .close-modal {
+            position: absolute; top: 15px; right: 15px;
+            font-size: 1.5rem; color: #666; cursor: pointer;
         }
 
-        @keyframes flicker {
-            0% { opacity: 1; text-shadow: 0 0 10px var(--chakra-orange); }
-            50% { opacity: 0.8; text-shadow: 0 0 20px red; }
-            100% { opacity: 1; text-shadow: 0 0 10px var(--chakra-orange); }
-        }
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-
-        /* Notifications */
-        .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--chakra-orange);
-            color: black;
-            padding: 10px 20px;
+        /* --- BUTTONS --- */
+        .btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
             border-radius: 50px;
+            font-family: var(--font-tech);
             font-weight: bold;
-            z-index: 300;
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
         }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #444;
+            color: #fff;
+        }
+        .btn-outline:hover { border-color: #fff; }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .app-shell { flex-direction: column; }
+            .nav-container {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 70px;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 10px;
+                background: rgba(10, 10, 10, 0.98);
+                border-right: none;
+                border-top: 1px solid #333;
+            }
+            .brand { display: none; } /* Hide logo on mobile nav */
+            .nav-item {
+                flex-direction: column;
+                padding: 5px;
+                font-size: 0.7rem;
+                gap: 5px;
+                border-left: none;
+                border-radius: 0;
+            }
+            .nav-item.active {
+                background: transparent;
+                color: var(--primary);
+                border-top: 2px solid var(--primary);
+                border-left: none;
+            }
+            .nav-item i { font-size: 1.4rem; }
+            .nav-text { display: block; }
+            
+            .main-content { margin-bottom: 70px; } /* Space for bottom nav */
+            .container { padding: 15px; }
+            .grid-dashboard { grid-template-columns: 1fr; }
+            
+            /* Mobile Header */
+            .mobile-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+                background: rgba(10,10,10,0.8);
+                backdrop-filter: blur(10px);
+                position: sticky;
+                top: 0;
+                z-index: 90;
+                border-bottom: 1px solid #333;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-header { display: none; }
+            .nav-text { display: inline; }
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse { 0% { opacity: 0.8; } 50% { opacity: 1; filter: drop-shadow(0 0 15px var(--primary)); } 100% { opacity: 0.8; } }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .xp-text { position: absolute; top: -20px; right: 0; color: var(--primary); font-weight: bold; animation: floatUp 1s forwards; }
+        @keyframes floatUp { to { transform: translateY(-20px); opacity: 0; } }
+
+        /* SVG ICONS */
+        .icon-svg { width: 100%; height: 100%; }
     </style>
 </head>
 <body>
 
-    <div id="toast" class="toast">Dattebayo! Goal Achieved!</div>
-
-    <div class="app-container" id="app">
-        </div>
-
-    <nav class="bottom-nav">
-        <div class="nav-item active" onclick="router('dashboard')"><i class="fas fa-scroll"></i></div>
-        <div class="nav-item" onclick="router('missions')"><i class="fas fa-dumbbell"></i></div>
-        <div class="nav-item" onclick="router('ramen')"><i class="fas fa-utensils"></i></div>
-        <div class="nav-item" onclick="router('settings')"><i class="fas fa-cog"></i></div>
-    </nav>
-
-    <div id="modal" class="modal">
-        <div class="modal-content" id="modal-body">
+    <div class="app-shell">
+        
+        <nav class="nav-container">
+            <div class="brand">
+                <svg class="brand-logo" viewBox="0 0 100 100">
+                    <path d="M50,15 C30,15 15,35 15,55 C15,75 30,90 50,90 C70,90 85,75 85,55 C85,35 70,15 50,15 M50,80 C40,80 30,70 30,55 C30,45 35,35 45,30 L45,45 L55,45 L55,30 C65,35 70,45 70,55 C70,70 60,80 50,80 Z" />
+                </svg>
+                <div class="brand-text">SHINOBI</div>
             </div>
+
+            <div class="nav-links">
+                <div class="nav-item active" onclick="app.router('dashboard')">
+                    <i class="fas fa-home"></i> <span class="nav-text">Village HQ</span>
+                </div>
+                <div class="nav-item" onclick="app.router('training')">
+                    <i class="fas fa-dumbbell"></i> <span class="nav-text">Training</span>
+                </div>
+                <div class="nav-item" onclick="app.router('nutrition')">
+                    <i class="fas fa-utensils"></i> <span class="nav-text">Ramen Shop</span>
+                </div>
+                <div class="nav-item" onclick="app.router('sensei')">
+                    <i class="fas fa-user-ninja"></i> <span class="nav-text">Sensei Coach</span>
+                </div>
+                <div class="nav-item" onclick="app.router('settings')">
+                    <i class="fas fa-scroll"></i> <span class="nav-text">Ninja Scroll</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content" id="main-view">
+            </main>
+
+    </div>
+
+    <div id="exercise-modal" class="modal-overlay">
+        <div class="modal-box">
+            <i class="fas fa-times close-modal" onclick="app.closeModal()"></i>
+            <div id="modal-content"></div>
+        </div>
     </div>
 
 <script>
 /**
- * SHINOBI FIT - CORE LOGIC
- * "A ninja must see through deception." - This code manages all state locally.
+ * THE NINJA CODEBASE
+ * Robust, Object-Oriented, Local-First
  */
 
-// --- DEFAULT STATE ---
-const defaultData = {
-    user: {
-        name: "Shinobi",
-        level: "Genin", // Genin, Chunin, Jonin, Kage
-        goal: "muscle", // muscle, weight-loss, endurance
-        timePerDay: 45, // minutes
-    },
-    streak: {
-        current: 0,
-        lastLog: null,
-        best: 0
-    },
-    daily: {
-        date: new Date().toDateString(),
-        water: 0, // glasses
-        calories: 0,
-        completedMissions: [], // IDs of completed exercises
-    },
-    customExercises: [], // User added exercises
-    history: [] // Array of past daily objects
+// --- ASSET LIBRARY (SVG PATHS & DATA) ---
+const ASSETS = {
+    konoha: `<svg viewBox="0 0 100 100" class="icon-svg" style="fill:currentColor"><path d="M50,5 C20,5 5,30 5,50 C5,80 30,95 50,95 C70,95 95,80 95,50 C95,30 80,5 50,5 M50,85 C35,85 25,70 25,50 C25,40 30,30 40,25 L40,40 L60,40 L60,25 C70,30 75,40 75,50 C75,70 65,85 50,85 Z"/></svg>`,
+    akatsuki: `<svg viewBox="0 0 100 100" class="icon-svg" style="fill:var(--accent-red)"><path d="M20,50 Q30,20 50,20 Q70,20 80,50 Q70,80 50,80 Q30,80 20,50 Z"/></svg>`
 };
 
-// --- DATA MANAGER ---
-const DB = {
-    key: 'shinobiFit_data',
-    get() {
-        const stored = localStorage.getItem(this.key);
-        if (!stored) return defaultData;
-        
-        const data = JSON.parse(stored);
-        // Daily Reset Check
-        if (data.daily.date !== new Date().toDateString()) {
-            // Archive yesterday
-            data.history.push(data.daily);
-            // Reset daily
-            data.daily = {
-                date: new Date().toDateString(),
-                water: 0,
-                calories: 0,
-                completedMissions: []
-            };
+// --- DEFAULT EXERCISE DATABASE ---
+const EXERCISE_DB = [
+    { id: 'e1', name: 'Shadow Clone Pushups', type: 'strength', muscle: 'chest', difficulty: 'D-Rank', image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80', desc: 'Standard pushups. Keep core tight.', steps: ['Plank position', 'Lower chest to floor', 'Explode up'] },
+    { id: 'e2', name: 'Leaf Whirlwind Squats', type: 'strength', muscle: 'legs', difficulty: 'C-Rank', image: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80', desc: 'Deep squats for explosive jumping power.', steps: ['Feet shoulder width', 'Sit back like on a chair', 'Break parallel', 'Stand up'] },
+    { id: 'e3', name: 'Forest Run', type: 'cardio', muscle: 'full', difficulty: 'B-Rank', image: 'https://images.unsplash.com/photo-1552674605-46d99a72050d?w=400&q=80', desc: 'Sustain a steady pace to build chakra.', steps: ['Run at 60% max heart rate', 'Focus on breathing'] },
+    { id: 'e4', name: 'Tree Climbing (Pullups)', type: 'strength', muscle: 'back', difficulty: 'A-Rank', image: 'https://images.unsplash.com/photo-1598971639058-211a74a96aea?w=400&q=80', desc: 'Upper body pulling strength.', steps: ['Hang from bar', 'Pull chin over bar', 'Lower slowly'] },
+    { id: 'e5', name: 'Meditative Plank', type: 'core', muscle: 'abs', difficulty: 'C-Rank', image: 'https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=400&q=80', desc: 'Focus chakra in your center.', steps: ['Elbows on ground', 'Body straight', 'Hold'] }
+];
+
+// --- APP STATE MANAGER ---
+class NinjaApp {
+    constructor() {
+        this.state = this.loadState();
+        this.init();
+    }
+
+    // Initialize the app
+    init() {
+        this.checkDailyReset();
+        this.router('dashboard');
+        this.updateStreak();
+    }
+
+    // --- DATA HANDLING ---
+    get defaultState() {
+        return {
+            user: { name: "Shinobi", rank: "Genin", xp: 0, goal: "muscle", weight: 70 },
+            streak: { count: 0, lastLogin: null, best: 0 },
+            today: { date: new Date().toDateString(), water: 0, calories: 0, completed: [] },
+            history: [],
+            customExercises: []
+        };
+    }
+
+    loadState() {
+        const saved = localStorage.getItem('shinobi_v2');
+        return saved ? JSON.parse(saved) : this.defaultState;
+    }
+
+    saveState() {
+        localStorage.setItem('shinobi_v2', JSON.stringify(this.state));
+        this.renderCurrentView();
+    }
+
+    checkDailyReset() {
+        const todayStr = new Date().toDateString();
+        if (this.state.today.date !== todayStr) {
+            // Save yesterday to history
+            this.state.history.push(this.state.today);
             
             // Streak Logic (Snapchat style)
             const yesterday = new Date();
             yesterday.setDate(yesterday.getDate() - 1);
-            if (data.streak.lastLog !== yesterday.toDateString()) {
-                // If they missed yesterday, streak dies (unless we add freeze items later!)
-                if (data.streak.lastLog !== new Date().toDateString()) {
-                    data.streak.current = 0; 
-                }
+            if (this.state.streak.lastLogin !== yesterday.toDateString() && this.state.streak.lastLogin !== todayStr) {
+                this.state.streak.count = 0; // Streak broken!
             }
+
+            // Reset Today
+            this.state.today = {
+                date: todayStr,
+                water: 0,
+                calories: 0,
+                completed: []
+            };
+            this.saveState();
         }
-        return data;
-    },
-    save(data) {
-        localStorage.setItem(this.key, JSON.stringify(data));
-        render(); // Re-render UI on save
-    },
-    export() {
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.get()));
-        const downloadAnchorNode = document.createElement('a');
-        downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", "ninja_way_backup.json");
-        document.body.appendChild(downloadAnchorNode);
-        downloadAnchorNode.click();
-        downloadAnchorNode.remove();
-    },
-    import(event) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const data = JSON.parse(e.target.result);
-                this.save(data);
-                alert("Ninja Scroll Restored Successfully!");
-                location.reload();
-            } catch(err) {
-                alert("Corrupted Scroll! Cannot read file.");
-            }
-        };
-        reader.readAsText(event.target.files[0]);
     }
-};
 
-// --- CONTENT LIBRARIES ---
-const EXERCISES = {
-    legs: [
-        { id: 'l1', name: 'Squats', rank: 'D', reps: '3 sets x 12', desc: 'Standard stance, break parallel.' },
-        { id: 'l2', name: 'Lunges', rank: 'C', reps: '3 sets x 10/leg', desc: 'Keep torso upright.' },
-        { id: 'l3', name: 'Calf Raises', rank: 'D', reps: '3 sets x 20', desc: 'Explode up, slow down.' }
-    ],
-    arms: [
-        { id: 'a1', name: 'Push Ups', rank: 'D', reps: '3 sets x 15', desc: 'Chest to floor.' },
-        { id: 'a2', name: 'Diamond Push Ups', rank: 'B', reps: '3 sets x 10', desc: 'Hands in diamond shape for triceps.' },
-        { id: 'a3', name: 'Chin Ups', rank: 'A', reps: '3 sets x 8', desc: 'Palms facing you.' }
-    ],
-    cardio: [
-        { id: 'c1', name: 'Ninja Run (Jog)', rank: 'D', reps: '20 mins', desc: 'Steady pace, controlled breathing.' },
-        { id: 'c2', name: 'Sprints', rank: 'S', reps: '10 x 100m', desc: 'Max effort sprints.' }
-    ]
-};
+    updateStreak() {
+        const todayStr = new Date().toDateString();
+        if (this.state.streak.lastLogin !== todayStr) {
+            this.state.streak.count++;
+            this.state.streak.lastLogin = todayStr;
+            this.saveState();
+        }
+    }
 
-const QUOTES = [
-    "Hard work is worthless for those that don't believe in themselves.",
-    "A dropout will beat a genius through hard work.",
-    "My Ninja Way is to never give up!",
-    "Pain is the way to bring peace.",
-    "When you give up, that's when the game is over."
-];
-
-// --- APP CONTROLLER ---
-let currentView = 'dashboard';
-
-function init() {
-    render();
-}
-
-function router(view) {
-    currentView = view;
-    // Update Nav UI
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-    const index = ['dashboard', 'missions', 'ramen', 'settings'].indexOf(view);
-    if(index > -1) document.querySelectorAll('.nav-item')[index].classList.add('active');
-    render();
-}
-
-function render() {
-    const data = DB.get();
-    const app = document.getElementById('app');
-    
-    // --- DASHBOARD VIEW ---
-    if (currentView === 'dashboard') {
-        const randomQuote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-        const percent = Math.min((data.daily.completedMissions.length / 5) * 100, 100); // 5 missions = 100%
+    // --- NAVIGATION ---
+    router(view) {
+        this.currentView = view;
         
-        app.innerHTML = `
-            <header>
-                <div>
-                    <h1 class="ninja-text">KONOHA <span style="color:white">FIT</span></h1>
-                    <small style="color:#666">Rank: ${data.user.level}</small>
-                </div>
-                <div class="streak-container">
-                    <i class="fas fa-fire streak-fire"></i>
-                    <span style="font-weight:bold; font-size:1.2rem">${data.streak.current}</span>
-                </div>
-            </header>
+        // Update UI Active State
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        const navMap = { 'dashboard':0, 'training':1, 'nutrition':2, 'sensei':3, 'settings':4 };
+        if (document.querySelectorAll('.nav-item')[navMap[view]]) {
+            document.querySelectorAll('.nav-item')[navMap[view]].classList.add('active');
+        }
 
-            <div class="card sensei-message">
-                <div class="sensei-avatar">忍</div>
-                <h4>Kakashi Sensei says:</h4>
-                <p>"${randomQuote}"</p>
-                <div style="margin-top:10px; font-size:0.8rem; opacity:0.7">
-                    Current Objective: ${data.user.goal.toUpperCase()}
+        this.renderCurrentView();
+    }
+
+    renderCurrentView() {
+        const main = document.getElementById('main-view');
+        // Add mobile header if needed
+        let html = `
+            <div class="mobile-header">
+                <div style="font-family:var(--font-head); font-size:1.5rem; color:var(--primary)">SHINOBI</div>
+                <div style="display:flex; gap:10px; align-items:center">
+                    <span style="color:var(--text-muted); font-size:0.8rem">${this.state.user.rank}</span>
+                    <i class="fas fa-fire" style="color:var(--primary)"></i> ${this.state.streak.count}
+                </div>
+            </div>
+            <div class="container fade-in">
+        `;
+
+        switch(this.currentView) {
+            case 'dashboard': html += this.viewDashboard(); break;
+            case 'training': html += this.viewTraining(); break;
+            case 'nutrition': html += this.viewNutrition(); break;
+            case 'sensei': html += this.viewSensei(); break;
+            case 'settings': html += this.viewSettings(); break;
+        }
+
+        html += `</div>`;
+        main.innerHTML = html;
+    }
+
+    // --- VIEWS ---
+
+    viewDashboard() {
+        const completedCount = this.state.today.completed.length;
+        const progressPercent = Math.min((completedCount / 5) * 100, 100);
+        
+        return `
+            <div class="brand" style="border:none; margin-bottom:10px; display:none; @media(min-width:769px){display:flex}">
+                <div style="flex:1">
+                    <h1 style="margin:0; font-family:var(--font-head); font-size:3rem">Welcome, ${this.state.user.name}</h1>
+                    <p style="color:var(--text-muted)">Your Ninja Way awaits.</p>
                 </div>
             </div>
 
-            <h3 style="margin-bottom:10px">Daily Progress</h3>
-            <div class="card">
-                <div style="background:#111; height:10px; border-radius:5px; margin-bottom:10px; overflow:hidden">
-                    <div style="width:${percent}%; background:var(--chakra-orange); height:100%; transition: width 0.5s"></div>
-                </div>
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-val">${data.daily.completedMissions.length}</div>
-                        <div class="stat-label">Missions</div>
+            <div class="grid-dashboard">
+                <div class="card" style="border-color:var(--primary)">
+                    <div class="card-header">
+                        <span class="card-title">Ninja Streak</span>
+                        <i class="fas fa-fire" style="color:var(--primary); font-size:1.5rem"></i>
                     </div>
-                    <div class="stat-box">
-                        <div class="stat-val" style="color:var(--chakra-blue)">${data.daily.water}</div>
-                        <div class="stat-label">Water (Cups)</div>
+                    <div class="card-value">${this.state.streak.count} <span style="font-size:1rem">Days</span></div>
+                    <div class="card-sub">Consistency is key to mastery.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Current Rank</span>
+                        <i class="fas fa-medal" style="color:var(--accent-blue); font-size:1.5rem"></i>
+                    </div>
+                    <div class="card-value" style="font-size:1.8rem">${this.state.user.rank}</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: ${(this.state.user.xp % 100)}%; background:var(--accent-blue)"></div>
+                    </div>
+                    <div class="card-sub">${this.state.user.xp} XP (Next rank at ${Math.ceil(this.state.user.xp/100)*100})</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Daily Missions</span>
+                        <i class="fas fa-tasks" style="color:var(--success); font-size:1.5rem"></i>
+                    </div>
+                    <div class="card-value">${completedCount} <span style="font-size:1rem">/ 5</span></div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: ${progressPercent}%; background:var(--success)"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="card" onclick="router('missions')" style="background: linear-gradient(45deg, #111, #222); cursor:pointer">
-                <div style="display:flex; justify-content:space-between; align-items:center">
-                    <div>
-                        <h3>Today's Training</h3>
-                        <p style="color:#888; margin-top:5px">Target: ${getDailyTarget()}</p>
-                    </div>
-                    <i class="fas fa-chevron-right" style="color:var(--chakra-orange)"></i>
-                </div>
+            <div class="sensei-widget">
+                <div class="sensei-avatar"><i class="fas fa-user-ninja"></i></div>
+                <h3 style="margin:0 0 5px 0; color:var(--primary)">Sensei's Wisdom</h3>
+                <p style="margin:0; font-style:italic; color:#ccc">"${this.getRandomQuote()}"</p>
+            </div>
+
+            <h2 style="font-family:var(--font-head); margin-top:40px">Quick Actions</h2>
+            <div style="display:flex; gap:15px; flex-wrap:wrap">
+                <button class="btn" onclick="app.router('training')"><i class="fas fa-play"></i> Start Training</button>
+                <button class="btn btn-outline" onclick="app.router('nutrition')"><i class="fas fa-plus"></i> Log Water</button>
             </div>
         `;
     }
 
-    // --- MISSIONS (WORKOUT) VIEW ---
-    if (currentView === 'missions') {
-        const target = getDailyTarget(); // e.g., 'legs'
-        // Combine default exercises with any custom ones matching the type
-        const todaysExercises = (EXERCISES[target] || EXERCISES.cardio).concat(
-            data.customExercises.filter(e => e.type === target)
-        );
-
+    viewTraining() {
+        const allExercises = [...EXERCISE_DB, ...this.state.customExercises];
         let html = `
-            <h2 style="margin-bottom:20px">Mission Board: <span class="ninja-text">${target.toUpperCase()}</span></h2>
-            <p style="color:#aaa; margin-bottom:20px">Complete missions to restore your chakra.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px">
+                <h2 style="font-family:var(--font-head); font-size:2rem; margin:0">Training Scrolls</h2>
+                <button class="btn btn-outline" onclick="app.openCustomExerciseModal()">+ Create Jutsu</button>
+            </div>
+            
+            <div class="grid-dashboard" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
         `;
 
-        todaysExercises.forEach(ex => {
-            const isDone = data.daily.completedMissions.includes(ex.id);
+        allExercises.forEach(ex => {
+            const isDone = this.state.today.completed.includes(ex.id);
             html += `
-                <div class="card exercise-item" style="opacity: ${isDone ? 0.5 : 1}">
-                    <div style="flex:1">
-                        <span class="mission-rank rank-${ex.rank}">${ex.rank}-Rank</span>
-                        <h3 style="margin: 5px 0">${ex.name}</h3>
-                        <p style="color:#888; font-size:0.9rem">${ex.reps}</p>
+                <div class="workout-card" onclick="app.openExercise('${ex.id}')" style="background:var(--glass); flex-direction:column; padding:0; overflow:hidden">
+                    <div style="width:100%; height:150px; background-image:url('${ex.image}'); background-size:cover; position:relative">
+                        ${isDone ? '<div style="position:absolute; inset:0; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; color:var(--success); font-size:3rem"><i class="fas fa-check-circle"></i></div>' : ''}
+                        <span class="tag" style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.8); color:var(--primary)">${ex.difficulty}</span>
                     </div>
-                    ${!isDone ? 
-                        `<button class="btn" style="width:auto; padding: 10px 15px; font-size:1rem" onclick="completeMission('${ex.id}')">
-                            <i class="fas fa-check"></i>
-                        </button>` : 
-                        `<i class="fas fa-check-circle" style="color:var(--leaf-green); font-size:1.5rem"></i>`
-                    }
+                    <div style="padding:15px; width:100%">
+                        <h3 style="margin:0 0 5px 0">${ex.name}</h3>
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 10px 0">${ex.desc}</p>
+                        <div class="workout-tags">
+                            <span class="tag muscle">${ex.muscle}</span>
+                            <span class="tag cardio">${ex.type}</span>
+                        </div>
+                    </div>
                 </div>
-                ${!isDone ? `<div style="font-size:0.8rem; color:#666; padding:0 10px 20px 10px; margin-top:-10px; border-bottom:1px solid #333; margin-bottom:10px">${ex.desc}</div>` : ''}
             `;
         });
 
-        html += `<button class="btn btn-secondary" onclick="openAddExerciseModal()">+ Create Custom Jutsu</button>`;
-        app.innerHTML = html;
+        html += `</div>`;
+        return html;
     }
 
-    // --- RAMEN (NUTRITION) VIEW ---
-    if (currentView === 'ramen') {
-        app.innerHTML = `
-            <h2 style="margin-bottom:20px">Ichiraku Ramen Shop</h2>
+    viewNutrition() {
+        return `
+            <h2 style="font-family:var(--font-head); font-size:2rem; margin-bottom:20px">Ichiraku Ramen Shop (Nutrition)</h2>
             
-            <div class="card" style="text-align:center">
-                <i class="fas fa-tint" style="font-size:3rem; color:var(--chakra-blue); margin-bottom:15px"></i>
-                <h3>Water Tracker</h3>
-                <div style="font-size:2.5rem; font-family:'Bangers'; margin:10px 0">${data.daily.water} <span style="font-size:1rem; color:#888">cups</span></div>
-                <div style="display:flex; gap:10px">
-                    <button class="btn btn-secondary" onclick="updateWater(-1)">-</button>
-                    <button class="btn" onclick="updateWater(1)">Drink</button>
+            <div class="grid-dashboard">
+                <div class="card" style="text-align:center">
+                    <i class="fas fa-tint" style="font-size:3rem; color:var(--accent-blue); margin-bottom:15px"></i>
+                    <h3 style="margin:0">Water Intake</h3>
+                    <div style="font-size:3rem; font-family:var(--font-head); margin:10px 0">${this.state.today.water} <span style="font-size:1rem; color:#888">Cups</span></div>
+                    <div style="display:flex; justify-content:center; gap:10px">
+                        <button class="btn btn-outline" onclick="app.logWater(-1)">-</button>
+                        <button class="btn" onclick="app.logWater(1)" style="background:var(--accent-blue)">Drink</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-hamburger" style="font-size:3rem; color:var(--primary); margin-bottom:15px"></i>
+                    <h3 style="margin:0">Chakra (Calories)</h3>
+                    <div style="font-size:3rem; font-family:var(--font-head); margin:10px 0">${this.state.today.calories} <span style="font-size:1rem; color:#888">kcal</span></div>
+                    <div style="display:flex; gap:10px">
+                        <input type="number" id="cal-input" placeholder="Amount" style="background:#111; border:1px solid #333; color:#fff; padding:10px; border-radius:5px; width:100px">
+                        <button class="btn" onclick="app.logCalories()">Add</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    viewSensei() {
+        // AI Logic: Generate Plan
+        const day = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+        const goal = this.state.user.goal;
+        let advice = "";
+        let focus = "";
+        
+        if (goal === 'weight-loss') {
+            focus = "High Intensity Cardio & Calisthenics";
+            advice = `To lose weight, we must burn your chakra efficiently. Today is ${day}, maintain a high heart rate.`;
+        } else {
+            focus = "Hypertrophy & Strength";
+            advice = `To build muscle, we need tension. Today is ${day}, focus on slow, controlled movements.`;
+        }
+
+        return `
+            <div style="max-width:800px; margin:0 auto">
+                <div class="sensei-widget" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:40px">
+                    <div style="width:100px; height:100px; background:var(--primary); border-radius:50%; margin-bottom:20px; display:flex; align-items:center; justify-content:center; font-size:3rem; color:#000">
+                        <i class="fas fa-user-ninja"></i>
+                    </div>
+                    <h2 style="margin:0; font-family:var(--font-head); font-size:2rem">Sensei's Plan</h2>
+                    <p style="color:var(--text-muted); margin-bottom:20px">${advice}</p>
+                    
+                    <div style="background:rgba(0,0,0,0.3); padding:20px; border-radius:10px; width:100%; text-align:left">
+                        <h4 style="color:var(--primary); margin:0 0 10px 0">Mission Parameters:</h4>
+                        <ul style="list-style:none; padding:0; margin:0; line-height:1.8">
+                            <li><i class="fas fa-calendar-day" style="width:25px"></i> <strong>Day:</strong> ${day}</li>
+                            <li><i class="fas fa-bullseye" style="width:25px"></i> <strong>Focus:</strong> ${focus}</li>
+                            <li><i class="fas fa-clock" style="width:25px"></i> <strong>Duration:</strong> 45 Minutes</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn" style="margin-top:20px; width:100%" onclick="app.router('training')">Accept Mission</button>
+                </div>
+
+                <div class="card">
+                    <h3>Adaptive Schedule</h3>
+                    <p style="color:#888; font-size:0.9rem">Based on your goal: ${goal.toUpperCase()}</p>
+                    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin-top:15px; text-align:center">
+                        ${['M','T','W','T','F','S','S'].map((d,i) => `
+                            <div style="background:${i === new Date().getDay()-1 ? 'var(--primary)' : '#222'}; padding:10px 0; border-radius:5px; font-weight:bold; color:${i === new Date().getDay()-1 ? '#000' : '#888'}">${d}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    viewSettings() {
+        return `
+            <h2 style="font-family:var(--font-head)">Ninja Scroll (Settings)</h2>
+            <div class="card">
+                <h3>Profile Settings</h3>
+                <div style="display:grid; gap:15px; margin-top:15px">
+                    <div>
+                        <label>Ninja Name</label>
+                        <input type="text" value="${this.state.user.name}" onchange="app.updateUser('name', this.value)" style="width:100%; padding:10px; background:#111; border:1px solid #333; color:white; border-radius:5px">
+                    </div>
+                    <div>
+                        <label>Fitness Goal</label>
+                        <select onchange="app.updateUser('goal', this.value)" style="width:100%; padding:10px; background:#111; border:1px solid #333; color:white; border-radius:5px">
+                            <option value="muscle" ${this.state.user.goal === 'muscle' ? 'selected':''}>Build Muscle (Taijutsu)</option>
+                            <option value="weight-loss" ${this.state.user.goal === 'weight-loss' ? 'selected':''}>Weight Loss (Speed)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
-            <div class="card">
-                <h3>Chakra Intake (Calories)</h3>
-                <div style="font-size:2rem; font-family:'Bangers'; margin:10px 0">${data.daily.calories} <span style="font-size:1rem; color:#888">kcal</span></div>
-                <input type="number" id="calInput" placeholder="Enter calories..." style="margin-bottom:10px">
-                <button class="btn" onclick="addCalories()">Eat</button>
+            <div class="card" style="border-color:var(--accent-red)">
+                <h3 style="color:var(--accent-red)">Forbidden Scroll (Data)</h3>
+                <p>Your data is stored only in this browser. Backup frequently.</p>
+                <div style="display:flex; gap:10px; margin-top:15px">
+                    <button class="btn btn-outline" onclick="app.exportData()">Download Backup</button>
+                    <button class="btn btn-outline" style="position:relative">
+                        Import Backup
+                        <input type="file" onchange="app.importData(event)" style="position:absolute; inset:0; opacity:0; cursor:pointer">
+                    </button>
+                    <button class="btn" style="background:var(--accent-red); color:white" onclick="app.resetData()">Reset All</button>
+                </div>
             </div>
         `;
     }
 
-    // --- SETTINGS VIEW ---
-    if (currentView === 'settings') {
-        app.innerHTML = `
-            <h2 style="margin-bottom:20px">Ninja Scroll (Settings)</h2>
-            
-            <div class="card">
-                <h3>Profile</h3>
-                <label style="display:block; margin-top:10px; color:#888">Ninja Name</label>
-                <input type="text" id="username" value="${data.user.name}" onchange="updateUserSetting('name', this.value)">
-                
-                <label style="display:block; margin-top:10px; color:#888">Goal Path</label>
-                <select onchange="updateUserSetting('goal', this.value)">
-                    <option value="muscle" ${data.user.goal === 'muscle' ? 'selected' : ''}>Taijutsu (Muscle Gain)</option>
-                    <option value="weight-loss" ${data.user.goal === 'weight-loss' ? 'selected' : ''}>Speed (Weight Loss)</option>
-                    <option value="endurance" ${data.user.goal === 'endurance' ? 'selected' : ''}>Stamina (Endurance)</option>
-                </select>
-            </div>
+    // --- ACTIONS ---
 
-            <div class="card" style="border-color: var(--rogue-red)">
-                <h3>Data Management</h3>
-                <p style="color:#aaa; font-size:0.8rem; margin-bottom:15px">
-                    <i class="fas fa-exclamation-triangle"></i> Data is stored in your browser. Download a backup scroll regularly!
-                </p>
-                <button class="btn btn-secondary" onclick="DB.export()" style="margin-bottom:10px">
-                    <i class="fas fa-download"></i> Download Scroll
-                </button>
-                <button class="btn btn-secondary" style="position:relative; overflow:hidden">
-                    <i class="fas fa-upload"></i> Restore Scroll
-                    <input type="file" onchange="DB.import(event)" style="position:absolute; top:0; left:0; opacity:0; height:100%; cursor:pointer">
-                </button>
-                <button class="btn btn-danger" style="margin-top:20px" onclick="clearData()">Factory Reset</button>
-            </div>
-        `;
+    logWater(amount) {
+        this.state.today.water = Math.max(0, this.state.today.water + amount);
+        this.saveState();
     }
-}
 
-// --- LOGIC HELPERS ---
-
-function getDailyTarget() {
-    // Simple logic: Day of week determines muscle group
-    const day = new Date().getDay(); // 0 = Sun, 1 = Mon...
-    const map = ['cardio', 'arms', 'legs', 'arms', 'legs', 'cardio', 'cardio'];
-    return map[day];
-}
-
-function completeMission(id) {
-    const data = DB.get();
-    if (!data.daily.completedMissions.includes(id)) {
-        data.daily.completedMissions.push(id);
-        
-        // Update Streak
-        if (data.streak.lastLog !== new Date().toDateString()) {
-            data.streak.current++;
-            data.streak.lastLog = new Date().toDateString();
+    logCalories() {
+        const val = parseInt(document.getElementById('cal-input').value);
+        if (val) {
+            this.state.today.calories += val;
+            this.saveState();
+            document.getElementById('cal-input').value = '';
         }
+    }
+
+    updateUser(key, val) {
+        this.state.user[key] = val;
+        this.saveState();
+    }
+
+    openExercise(id) {
+        const allEx = [...EXERCISE_DB, ...this.state.customExercises];
+        const ex = allEx.find(e => e.id === id);
+        if(!ex) return;
+
+        const modal = document.getElementById('exercise-modal');
+        const content = document.getElementById('modal-content');
         
-        DB.save(data);
-        showToast("Mission Complete! +10 Chakra");
+        content.innerHTML = `
+            <div style="text-align:center; margin-bottom:20px">
+                <img src="${ex.image}" style="width:100%; height:200px; object-fit:cover; border-radius:10px; border:1px solid var(--primary)">
+            </div>
+            <h2 style="font-family:var(--font-head); color:var(--primary); margin:0">${ex.name}</h2>
+            <div style="display:flex; gap:10px; margin:10px 0">
+                <span class="tag">${ex.difficulty}</span>
+                <span class="tag muscle">${ex.muscle}</span>
+            </div>
+            <p>${ex.desc}</p>
+            
+            <h4 style="margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px">Technique Steps:</h4>
+            <ul style="padding-left:20px; color:var(--text-muted); line-height:1.6">
+                ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+
+            <button class="btn" style="width:100%; margin-top:20px" onclick="app.completeExercise('${ex.id}')">
+                <i class="fas fa-check"></i> Complete Mission
+            </button>
+        `;
+        
+        modal.classList.add('active');
+    }
+
+    closeModal() {
+        document.getElementById('exercise-modal').classList.remove('active');
+    }
+
+    completeExercise(id) {
+        if (!this.state.today.completed.includes(id)) {
+            this.state.today.completed.push(id);
+            this.state.user.xp += 50; // Add XP
+            // Rank logic
+            const ranks = ["Genin", "Chunin", "Jonin", "Anbu", "Kage"];
+            const rankIndex = Math.floor(this.state.user.xp / 1000); // 1000xp per rank
+            if (rankIndex < ranks.length) this.state.user.rank = ranks[rankIndex];
+
+            this.saveState();
+            this.closeModal();
+            alert(`Mission Complete! +50 XP.\nYou are getting closer to becoming Hokage.`);
+        }
+    }
+
+    openCustomExerciseModal() {
+        const modal = document.getElementById('exercise-modal');
+        const content = document.getElementById('modal-content');
+        content.innerHTML = `
+            <h3>Create New Jutsu</h3>
+            <input type="text" id="cust-name" placeholder="Name" style="width:100%; padding:10px; margin-bottom:10px; background:#222; border:none; color:white">
+            <input type="text" id="cust-img" placeholder="Image URL" style="width:100%; padding:10px; margin-bottom:10px; background:#222; border:none; color:white">
+            <textarea id="cust-desc" placeholder="Description" style="width:100%; padding:10px; margin-bottom:10px; background:#222; border:none; color:white"></textarea>
+            <button class="btn" onclick="app.saveCustomExercise()">Save</button>
+        `;
+        modal.classList.add('active');
+    }
+
+    saveCustomExercise() {
+        const name = document.getElementById('cust-name').value;
+        const img = document.getElementById('cust-img').value || 'https://via.placeholder.com/400';
+        const desc = document.getElementById('cust-desc').value;
+
+        if (name) {
+            this.state.customExercises.push({
+                id: 'cust_' + Date.now(),
+                name, 
+                image: img,
+                desc,
+                type: 'custom',
+                muscle: 'full',
+                difficulty: 'Unknown',
+                steps: ['Custom technique created by user.']
+            });
+            this.saveState();
+            this.closeModal();
+            this.router('training'); // Refresh
+        }
+    }
+
+    exportData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.state));
+        const a = document.createElement('a');
+        a.href = dataStr;
+        a.download = "shinobi_backup.json";
+        a.click();
+    }
+
+    importData(event) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                this.state = JSON.parse(e.target.result);
+                this.saveState();
+                alert('Scroll restored!');
+            } catch(e) { alert('Invalid scroll!'); }
+        };
+        reader.readAsText(event.target.files[0]);
+    }
+
+    resetData() {
+        if(confirm("Wipe all memories? This cannot be undone.")) {
+            localStorage.removeItem('shinobi_v2');
+            location.reload();
+        }
+    }
+
+    getRandomQuote() {
+        const q = [
+            "A dropout will beat a genius through hard work.",
+            "I'm not gonna run away, I never go back on my word!",
+            "If you don't like your destiny, don't accept it.",
+            "Growth occurs when one goes beyond one's limits.",
+            "Hard work is worthless for those that don't believe in themselves."
+        ];
+        return q[Math.floor(Math.random() * q.length)];
     }
 }
 
-function updateWater(amount) {
-    const data = DB.get();
-    data.daily.water = Math.max(0, data.daily.water + amount);
-    DB.save(data);
-}
-
-function addCalories() {
-    const input = document.getElementById('calInput');
-    const val = parseInt(input.value);
-    if (val) {
-        const data = DB.get();
-        data.daily.calories += val;
-        DB.save(data);
-        input.value = '';
-        showToast("Chakra Absorbed!");
-    }
-}
-
-function updateUserSetting(key, val) {
-    const data = DB.get();
-    data.user[key] = val;
-    DB.save(data);
-}
-
-function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.style.opacity = '1';
-    t.style.top = '50px';
-    setTimeout(() => {
-        t.style.opacity = '0';
-        t.style.top = '20px';
-    }, 2000);
-}
-
-// --- MODAL LOGIC FOR ADDING EXERCISES ---
-function openAddExerciseModal() {
-    const modal = document.getElementById('modal');
-    const body = document.getElementById('modal-body');
-    body.innerHTML = `
-        <h3>Create New Jutsu</h3>
-        <input type="text" id="newExName" placeholder="Technique Name (e.g. Burpees)">
-        <select id="newExType">
-            <option value="arms">Arms/Upper Body</option>
-            <option value="legs">Legs/Lower Body</option>
-            <option value="cardio">Cardio</option>
-        </select>
-        <input type="text" id="newExReps" placeholder="Reps/Sets (e.g. 3 sets of 10)">
-        <button class="btn" onclick="saveNewExercise()">Master Technique</button>
-        <button class="btn btn-secondary" onclick="closeModal()" style="margin-top:10px">Cancel</button>
-    `;
-    modal.classList.add('open');
-}
-
-function closeModal() {
-    document.getElementById('modal').classList.remove('open');
-}
-
-function saveNewExercise() {
-    const name = document.getElementById('newExName').value;
-    const type = document.getElementById('newExType').value;
-    const reps = document.getElementById('newExReps').value;
-    
-    if(name && reps) {
-        const data = DB.get();
-        data.customExercises.push({
-            id: 'cust_' + Date.now(),
-            name, type, reps, 
-            rank: 'C', 
-            desc: 'Custom user technique.'
-        });
-        DB.save(data);
-        closeModal();
-        render(); // Refresh list
-    }
-}
-
-function clearData() {
-    if(confirm("Are you sure? This will wipe your Ninja memory forever.")) {
-        localStorage.removeItem(DB.key);
-        location.reload();
-    }
-}
-
-// --- INITIALIZATION ---
-window.addEventListener('load', init);
+// --- BOOTSTRAP ---
+const app = new NinjaApp();
 
 </script>
 </body>
